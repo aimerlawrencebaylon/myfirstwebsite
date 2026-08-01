@@ -3,132 +3,236 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fun Facts</title>
+  <title>Amazing Daily Schedule</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --panel: #111827;
+      --bg: #07111f;
+      --panel: rgba(15, 23, 42, 0.88);
+      --panel-2: rgba(30, 41, 59, 0.88);
       --text: #f8fafc;
-      --accent: #f59e0b;
-      --accent2: #38bdf8;
+      --muted: #cbd5e1;
+      --accent: #8b5cf6;
+      --accent-2: #22d3ee;
+      --accent-3: #fb7185;
+      --good: #34d399;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
       min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
       display: grid;
       place-items: center;
-      font-family: Arial, Helvetica, sans-serif;
-      background: radial-gradient(circle at top, #1d4ed8, var(--bg));
+      background:
+        radial-gradient(circle at top left, rgba(139, 92, 246, 0.35), transparent 35%),
+        radial-gradient(circle at bottom right, rgba(34, 211, 238, 0.3), transparent 30%),
+        linear-gradient(135deg, #020617, #0f172a 58%, #111827);
       color: var(--text);
-      padding: 24px;
+      padding: 28px;
     }
 
-    .card {
-      width: min(680px, 100%);
-      padding: 32px;
-      border-radius: 20px;
-      background: rgba(17, 24, 39, 0.9);
-      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+    .shell {
+      width: min(920px, 100%);
+      background: var(--panel);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 26px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
     }
 
-    h1 {
-      margin: 0 0 12px;
-      font-size: 2rem;
+    .topbar {
+      padding: 30px 32px 18px;
+      background: linear-gradient(135deg, rgba(139,92,246,0.18), rgba(34,211,238,0.18));
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .topbar h1 {
+      margin: 0;
+      font-size: clamp(1.8rem, 4vw, 3rem);
       text-align: center;
     }
 
     .subtitle {
       text-align: center;
-      color: #cbd5e1;
-      margin-bottom: 28px;
+      color: var(--muted);
+      margin: 12px 0 0;
+      letter-spacing: 0.03em;
     }
 
-    .fact-box {
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(56, 189, 248, 0.16));
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 16px;
-      padding: 24px;
-      text-align: center;
-      min-height: 180px;
+    .content {
+      padding: 28px;
       display: grid;
-      place-items: center;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 22px;
     }
 
-    .fact-text {
-      font-size: 1.4rem;
-      line-height: 1.7;
-      margin: 0;
+    .panel {
+      background: var(--panel-2);
+      border-radius: 20px;
+      padding: 20px;
+      border: 1px solid rgba(255,255,255,0.08);
     }
 
-    .actions {
-      margin-top: 22px;
-      display: flex;
-      justify-content: center;
+    .panel h2 {
+      margin: 0 0 18px;
+      font-size: 1.25rem;
     }
 
-    button {
-      border: none;
-      cursor: pointer;
-      border-radius: 999px;
-      padding: 12px 22px;
-      font-size: 1rem;
+    .schedule {
+      display: grid;
+      gap: 14px;
+    }
+
+    .item {
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      gap: 14px;
+      align-items: center;
+      background: rgba(255,255,255,0.03);
+      padding: 14px 16px;
+      border-radius: 14px;
+    }
+
+    .time {
       font-weight: 700;
-      color: #0f172a;
-      background: linear-gradient(135deg, var(--accent), #fcd34d);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.35);
+      color: #fcd34d;
     }
 
-    button:hover {
-      transform: translateY(-1px) scale(1.02);
+    .task {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      color: var(--text);
+    }
+
+    .tag {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #06121d;
+      background: linear-gradient(135deg, #a78bfa, #67e8f9);
+    }
+
+    .focus-card {
+      display: grid;
+      gap: 14px;
+    }
+
+    .focus-box {
+      padding: 18px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(251,113,133,0.16), rgba(34,211,238,0.18));
+      color: var(--text);
+    }
+
+    .focus-box strong {
+      color: #f9a8d4;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .stat {
+      background: rgba(255,255,255,0.04);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .stat .value {
+      display: block;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #6ee7b7;
+    }
+
+    @media (max-width: 760px) {
+      .content {
+        grid-template-columns: 1fr;
+      }
+
+      .item {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
 <body>
-  <main class="card">
-    <h1>🌟 Fun Facts</h1>
-    <p class="subtitle">A few delightful tidbits to brighten your day.</p>
-
-    <section class="fact-box">
-      <p class="fact-text" id="factText">Octopuses have three hearts.</p>
+  <main class="shell">
+    <section class="topbar">
+      <h1>🌈 Amazing Daily Schedule</h1>
+      <p class="subtitle">A balanced rhythm for focus, energy, and joy</p>
     </section>
 
-    <div class="actions">
-      <button id="nextFactButton" type="button">Show another fact</button>
-    </div>
+    <section class="content">
+      <div class="panel">
+        <h2>Today's Agenda</h2>
+        <div class="schedule">
+          <div class="item">
+            <div class="time">6:30 AM</div>
+            <div class="task"><span>Morning stretch + sunlight</span><span class="tag">Reset</span></div>
+          </div>
+          <div class="item">
+            <div class="time">7:00 AM</div>
+            <div class="task"><span>Healthy breakfast & plan the day</span><span class="tag">Fuel</span></div>
+          </div>
+          <div class="item">
+            <div class="time">9:00 AM</div>
+            <div class="task"><span>Deep work session</span><span class="tag">Focus</span></div>
+          </div>
+          <div class="item">
+            <div class="time">12:00 PM</div>
+            <div class="task"><span>Lunch break & short walk</span><span class="tag">Recharge</span></div>
+          </div>
+          <div class="item">
+            <div class="time">2:00 PM</div>
+            <div class="task"><span>Creative project time</span><span class="tag">Grow</span></div>
+          </div>
+          <div class="item">
+            <div class="time">5:30 PM</div>
+            <div class="task"><span>Workout or mindfulness</span><span class="tag">Energy</span></div>
+          </div>
+          <div class="item">
+            <div class="time">7:30 PM</div>
+            <div class="task"><span>Dinner + reflection</span><span class="tag">Wind Down</span></div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="panel focus-card">
+        <h2>Today's Focus</h2>
+        <div class="focus-box">
+          <strong>Priority:</strong> Finish your biggest goal before noon and protect your time for joyful progress.
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <span class="value">4</span>
+            <span>energy boosts</span>
+          </div>
+          <div class="stat">
+            <span class="value">2</span>
+            <span>creative blocks</span>
+          </div>
+          <div class="stat">
+            <span class="value">1</span>
+            <span>mindful reset</span>
+          </div>
+          <div class="stat">
+            <span class="value">∞</span>
+            <span>good vibes</span>
+          </div>
+        </div>
+      </aside>
+    </section>
   </main>
-
-  <script>
-    const facts = [
-      "Octopuses have three hearts.",
-      "Bananas are berries, but strawberries are not.",
-      "A day on Venus is longer than a year on Venus.",
-      "Honey never spoils.",
-      "The Eiffel Tower can grow by about 6 inches during summer.",
-      "A group of flamingos is called a flamboyance.",
-      "Wombat poop is cube-shaped.",
-      "There are more possible chess games than atoms in the observable universe."
-    ];
-
-    const factText = document.getElementById("factText");
-    const nextFactButton = document.getElementById("nextFactButton");
-
-    let currentIndex = 0;
-
-    function showFact(index) {
-      factText.textContent = facts[index];
-    }
-
-    nextFactButton.addEventListener("click", () => {
-      currentIndex = (currentIndex + 1) % facts.length;
-      showFact(currentIndex);
-    });
-  </script>
 </body>
 </html>
+
