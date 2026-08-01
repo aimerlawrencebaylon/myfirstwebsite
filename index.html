@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fun Facts</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #111827;
+      --text: #f8fafc;
+      --accent: #f59e0b;
+      --accent2: #38bdf8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font-family: Arial, Helvetica, sans-serif;
+      background: radial-gradient(circle at top, #1d4ed8, var(--bg));
+      color: var(--text);
+      padding: 24px;
+    }
+
+    .card {
+      width: min(680px, 100%);
+      padding: 32px;
+      border-radius: 20px;
+      background: rgba(17, 24, 39, 0.9);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: 2rem;
+      text-align: center;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #cbd5e1;
+      margin-bottom: 28px;
+    }
+
+    .fact-box {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(56, 189, 248, 0.16));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+      min-height: 180px;
+      display: grid;
+      place-items: center;
+    }
+
+    .fact-text {
+      font-size: 1.4rem;
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    .actions {
+      margin-top: 22px;
+      display: flex;
+      justify-content: center;
+    }
+
+    button {
+      border: none;
+      cursor: pointer;
+      border-radius: 999px;
+      padding: 12px 22px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #0f172a;
+      background: linear-gradient(135deg, var(--accent), #fcd34d);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.35);
+    }
+
+    button:hover {
+      transform: translateY(-1px) scale(1.02);
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>🌟 Fun Facts</h1>
+    <p class="subtitle">A few delightful tidbits to brighten your day.</p>
+
+    <section class="fact-box">
+      <p class="fact-text" id="factText">Octopuses have three hearts.</p>
+    </section>
+
+    <div class="actions">
+      <button id="nextFactButton" type="button">Show another fact</button>
+    </div>
+  </main>
+
+  <script>
+    const facts = [
+      "Octopuses have three hearts.",
+      "Bananas are berries, but strawberries are not.",
+      "A day on Venus is longer than a year on Venus.",
+      "Honey never spoils.",
+      "The Eiffel Tower can grow by about 6 inches during summer.",
+      "A group of flamingos is called a flamboyance.",
+      "Wombat poop is cube-shaped.",
+      "There are more possible chess games than atoms in the observable universe."
+    ];
+
+    const factText = document.getElementById("factText");
+    const nextFactButton = document.getElementById("nextFactButton");
+
+    let currentIndex = 0;
+
+    function showFact(index) {
+      factText.textContent = facts[index];
+    }
+
+    nextFactButton.addEventListener("click", () => {
+      currentIndex = (currentIndex + 1) % facts.length;
+      showFact(currentIndex);
+    });
+  </script>
+</body>
+</html>
